@@ -1,0 +1,38 @@
+plugins {
+    id 'java-library'
+}
+def lombok = "1.18.34";
+
+group = 'ru.foodband'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = '17'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly("org.springframework:spring-context:6.1.11")
+    compileOnly("org.springframework:spring-orm:6.1.11")
+    compileOnly 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+    compileOnly 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+    compileOnly 'org.springframework.boot:spring-boot-autoconfigure:3.3.4'
+
+    implementation 'org.reflections:reflections:0.10.2'
+    //lombok
+    compileOnly "org.projectlombok:lombok:${lombok}"
+    annotationProcessor "org.projectlombok:lombok:${lombok}"
+
+    testCompileOnly "org.projectlombok:lombok:${lombok}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombok}"
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
